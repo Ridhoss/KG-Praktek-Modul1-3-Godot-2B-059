@@ -22,4 +22,9 @@ public partial class Karyas : Control
 	{
 		GetTree().ChangeSceneToFile("res://Scenes/Welcome.tscn");
 	}
+	
+	private void _on_btn_karya_4_pressed()
+	{
+		GetTree().ChangeSceneToFile("res://Scenes/quiz.tscn");
+	}
 }

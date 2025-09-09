@@ -1,6 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://nojcglhyeuyh"]
+[gd_scene load_steps=5 format=3 uid="uid://nojcglhyeuyh"]
 
 [ext_resource type="Script" uid="uid://cq100shg2tanb" path="res://Scripts/Guide.cs" id="1_l2xgk"]
+[ext_resource type="Texture2D" uid="uid://jc7nc3h8kc1a" path="res://Assets/bg1.jpg" id="2_rmnxg"]
+[ext_resource type="Script" uid="uid://7chj2ibc30se" path="res://Scripts/BackBtn.cs" id="3_b07q8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_twpq3"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="Guide" type="Control"]
 layout_mode = 3
@@ -11,22 +20,38 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l2xgk")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 0
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_rmnxg")
+expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
-layout_mode = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -344.0
+offset_top = -211.5
+offset_right = 344.0
+offset_bottom = 211.5
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="Title" type="Label" parent="TextureRect/VBoxContainer"]
 layout_mode = 2
 text = "Cara Kerja Karya 2D"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CaraKerja" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="CaraKerja" type="Label" parent="TextureRect/VBoxContainer"]
 layout_mode = 2
 text = "1. Jalankan Aplikasi 
 2. Jalankan Aplikasi
@@ -35,10 +60,15 @@ text = "1. Jalankan Aplikasi
 5. Jalankan Aplikasi"
 horizontal_alignment = 1
 
-[node name="BtnBack" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="BtnBack" type="Button" parent="."]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+offset_left = 27.0
+offset_top = 27.0
+offset_right = 132.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_twpq3")
 text = "Back"
+script = ExtResource("3_b07q8")
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/BtnBack" to="." method="_on_BtnBack_pressed"]
+[connection signal="pressed" from="BtnBack" to="." method="_on_BtnBack_pressed"]

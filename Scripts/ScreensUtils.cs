@@ -25,4 +25,24 @@ public static class ScreenUtils
 		YMax = MarginTop;
 		YMin = MarginBottom;
 	}
+	
+	public static Vector2 ToCartesian(float x, float y)
+	{
+		float centerX = ScreenWidth / 2f;
+		float centerY = ScreenHeight / 2f;
+
+		float px = centerX + x;  
+		float py = centerY - y;  
+
+		return new Vector2(px, py);
+	}
+	
+	public static Vector2 ToPixel(float x, float y)
+	{
+		float px = MarginLeft + x;
+		float py = ScreenHeight - MarginTop - y;
+
+		return new Vector2(px, py);
+	}
+	
 }

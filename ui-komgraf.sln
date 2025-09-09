@@ -1,6 +1,6 @@
 ﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ui-komgraf", "ui-komgraf.csproj", "{BF0C14BF-5EBE-4A09-9128-32214A68F6CE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ui-komgraf", "ui-komgraf.csproj", "{B69CD301-C9B8-4C2E-B15C-FF029B337CD7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -9,11 +9,11 @@ Global
 	ExportRelease|Any CPU = ExportRelease|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{BF0C14BF-5EBE-4A09-9128-32214A68F6CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BF0C14BF-5EBE-4A09-9128-32214A68F6CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BF0C14BF-5EBE-4A09-9128-32214A68F6CE}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
-		{BF0C14BF-5EBE-4A09-9128-32214A68F6CE}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
-		{BF0C14BF-5EBE-4A09-9128-32214A68F6CE}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
-		{BF0C14BF-5EBE-4A09-9128-32214A68F6CE}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+		{B69CD301-C9B8-4C2E-B15C-FF029B337CD7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B69CD301-C9B8-4C2E-B15C-FF029B337CD7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B69CD301-C9B8-4C2E-B15C-FF029B337CD7}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{B69CD301-C9B8-4C2E-B15C-FF029B337CD7}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{B69CD301-C9B8-4C2E-B15C-FF029B337CD7}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{B69CD301-C9B8-4C2E-B15C-FF029B337CD7}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
 	EndGlobalSection
 EndGlobal

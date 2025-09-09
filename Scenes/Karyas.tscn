@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7chj2ibc30se" path="res://Scripts/BackBtn.cs" id="1_6ug2m"]
 [ext_resource type="Script" uid="uid://bt63dnq53j83l" path="res://Scripts/Karyas.cs" id="1_id6sm"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ug2m"]
-bg_color = Color(0.805254, 0.450174, 0.770452, 1)
+[ext_resource type="Texture2D" uid="uid://jc7nc3h8kc1a" path="res://Assets/bg1.jpg" id="2_utxpi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_id6sm"]
 bg_color = Color(1, 1, 1, 1)
@@ -36,50 +34,58 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_id6sm")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6ug2m")
+texture = ExtResource("2_utxpi")
+expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -312.0
-offset_top = -63.0
-offset_right = 315.0
-offset_bottom = 274.0
+offset_left = -313.0
+offset_top = -168.0
+offset_right = 314.0
+offset_bottom = 99.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 10
 
-[node name="BtnKarya1" type="Button" parent="Panel/VBoxContainer"]
+[node name="BtnKarya1" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_id6sm")
 text = "Karya 1"
 
-[node name="BtnKarya2" type="Button" parent="Panel/VBoxContainer"]
+[node name="BtnKarya2" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_utxpi")
 text = "Karya 2"
 
-[node name="BtnKarya3" type="Button" parent="Panel/VBoxContainer"]
+[node name="BtnKarya3" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_utxpi")
 text = "Karya 3"
+
+[node name="BtnKarya4" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_id6sm")
+text = "QUIZ"
 
 [node name="BtnBack" type="Button" parent="."]
 layout_mode = 0
@@ -92,7 +98,8 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_g35rt")
 text = "Back"
 script = ExtResource("1_6ug2m")
 
-[connection signal="pressed" from="Panel/VBoxContainer/BtnKarya1" to="." method="_on_btn_karya_1_pressed"]
-[connection signal="pressed" from="Panel/VBoxContainer/BtnKarya2" to="." method="_on_btn_karya_2_pressed"]
-[connection signal="pressed" from="Panel/VBoxContainer/BtnKarya3" to="." method="_on_btn_karya_3_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnKarya1" to="." method="_on_btn_karya_1_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnKarya2" to="." method="_on_btn_karya_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnKarya3" to="." method="_on_btn_karya_3_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnKarya4" to="." method="_on_btn_karya_4_pressed"]
 [connection signal="pressed" from="BtnBack" to="." method="_on_btn_back_pressed"]

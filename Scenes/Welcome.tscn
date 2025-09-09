@@ -1,10 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://2jnayay8fv7m"]
 
 [ext_resource type="Script" uid="uid://el7my0uh63le" path="res://Scripts/Welcome.cs" id="1_058be"]
-[ext_resource type="Texture2D" uid="uid://b3vcwo6d77d7h" path="res://Assets/cat 6.jpg" id="2_xr8u3"]
+[ext_resource type="Texture2D" uid="uid://jc7nc3h8kc1a" path="res://Assets/bg1.jpg" id="2_xr8u3"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dfha7"]
-bg_color = Color(0.662814, 0.556815, 0.695079, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eujoe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xr8u3"]
 bg_color = Color(1, 1, 1, 1)
@@ -29,14 +28,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_058be")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_dfha7")
+texture = ExtResource("2_xr8u3")
+expand_mode = 1
 
 [node name="Title" type="Label" parent="."]
 layout_mode = 1
@@ -45,14 +45,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -212.0
-offset_top = -246.0
-offset_right = 212.0
-offset_bottom = -140.0
+offset_left = -250.5
+offset_top = -264.0
+offset_right = 250.5
+offset_bottom = -158.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 50
-text = "DOMASTIC PAGE"
+theme_override_styles/normal = SubResource("StyleBoxTexture_eujoe")
+text = "WELCOME TO KARYA"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -63,10 +65,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -312.0
-offset_top = -63.0
-offset_right = 315.0
-offset_bottom = 274.0
+offset_left = -266.0
+offset_top = -124.5
+offset_right = 266.0
+offset_bottom = 124.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 10
@@ -99,22 +101,6 @@ size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_eujoe")
 text = "Exit"
-
-[node name="TextureRect" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -95.5
-offset_top = -152.0
-offset_right = 95.5
-offset_bottom = -80.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_xr8u3")
-expand_mode = 1
 
 [connection signal="pressed" from="VBoxContainer/BtnKaryas" to="." method="_on_btn_karyas_pressed"]
 [connection signal="pressed" from="VBoxContainer/BtnAbout" to="." method="_on_BtnAbout_pressed"]

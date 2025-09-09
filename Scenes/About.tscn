@@ -1,7 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://dxn4pvqq76s1n"]
+[gd_scene load_steps=6 format=3 uid="uid://dxn4pvqq76s1n"]
 
 [ext_resource type="Script" uid="uid://c43vqpc21mexa" path="res://Scripts/About.cs" id="1_6oxj2"]
-[ext_resource type="Texture2D" uid="uid://cwh3ol0guyph6" path="res://Assets/si_juki_nice_info.png" id="2_mh4jx"]
+[ext_resource type="Texture2D" uid="uid://jc7nc3h8kc1a" path="res://Assets/bg1.jpg" id="2_mh4jx"]
+[ext_resource type="Texture2D" uid="uid://b3vcwo6d77d7h" path="res://Assets/cat 6.jpg" id="3_7ngfu"]
+[ext_resource type="Script" uid="uid://7chj2ibc30se" path="res://Scripts/BackBtn.cs" id="4_7ngfu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ceh3k"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="About" type="Control"]
 layout_mode = 3
@@ -12,51 +21,67 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6oxj2")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 0
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_mh4jx")
+expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
-layout_mode = 2
+[node name="BtnBack" type="Button" parent="."]
+offset_left = 35.0
+offset_top = 27.0
+offset_right = 120.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ceh3k")
+text = "Back"
+script = ExtResource("4_7ngfu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -295.0
+offset_top = -197.5
+offset_right = 295.0
+offset_bottom = 197.5
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="Title" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 30
 text = "Perkenalkan Nama Saya: "
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 alignment = 1
 
-[node name="LabelIdentitas" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="LabelIdentitas" type="Label" parent="VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 1
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
 text = "Nama: Ridho Sulistyo S
 Kelas: D3 2B
 NIM: 241511059"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("2_mh4jx")
+texture = ExtResource("3_7ngfu")
 
-[node name="Control" type="Control" parent="."]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="BtnBack" type="Button" parent="Control"]
-layout_mode = 2
-offset_top = 4.0
-offset_right = 71.0
-offset_bottom = 35.0
-size_flags_horizontal = 4
-size_flags_vertical = 4
-text = "Kembali"
-
-[connection signal="pressed" from="Control/BtnBack" to="." method="_on_BtnBack_pressed"]
+[connection signal="pressed" from="BtnBack" to="." method="_on_BtnBack_pressed"]

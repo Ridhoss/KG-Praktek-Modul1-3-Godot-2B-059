@@ -9,8 +9,4 @@ public partial class BackBtn : Button
 	{
 		GetTree().ChangeSceneToFile("res://Scenes/Welcome.tscn");
 	}
-	
-	private void _on_btn_backKarya_presssed() {
-		GetTree().ChangeSceneToFile("res://Scenes/Karyas.tscn");
-	}
 }
